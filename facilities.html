@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilities - Prince Group of Institutes</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --navy: #0a1628;
+  --deep-blue: #0f2347;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --gold-pale: #f5e6b8;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: rgba(200,168,75,0.2);
+  --shadow: 0 20px 60px rgba(10,22,40,0.15);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===================== NAVBAR ===================== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.08); }
+.nav-links a:hover::after { width: calc(100% - 28px); }
+.nav-links .active { color: var(--gold); }
+.nav-links .active::after { width: calc(100% - 28px); background: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ===================== PAGE HEADER ===================== */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 50%);
+}
+.page-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.page-header .breadcrumb a:hover { color: var(--gold); }
+.page-header .breadcrumb span { color: var(--gold); }
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 80px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-title.light { color: var(--white); }
+.section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 700px; }
+.section-header { margin-bottom: 50px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ===================== FACILITY STATS ===================== */
+.facility-stats {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 60px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.stat-card {
+  padding: 20px;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===================== FACILITIES GRID ===================== */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+.facility-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.facility-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+.facility-image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+.facility-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.facility-card:hover .facility-image img {
+  transform: scale(1.08);
+}
+.facility-overlay {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+.facility-category {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.facility-content {
+  padding: 24px;
+}
+.facility-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.facility-content p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.facility-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(200,168,75,0.08);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.highlight-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+}
+
+/* ===================== CAMPUS TOUR ===================== */
+.campus-tour {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.campus-tour::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+}
+.tour-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.tour-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.tour-content p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+.tour-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.tour-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tour-feature svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+}
+.tour-feature span {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+.tour-image {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.tour-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===================== FEATURED FACILITY ===================== */
+.featured-facility {
+  background: var(--cream);
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.featured-image {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.featured-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+.featured-content p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.featured-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+.featured-stat {
+  text-align: center;
+}
+.featured-stat .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.featured-stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===================== CTA SECTION ===================== */
+.cta-section {
+  background: linear-gradient(135deg, var(--navy), var(--deep-blue));
+  text-align: center;
+  padding: 60px 0;
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,168,75,0.4); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); transform: translateY(-3px); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--navy);
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-newsletter input {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.footer-newsletter button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,168,75,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom strong { color: var(--gold); }
+
+/* ===================== MODAL ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  padding: 20px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  padding: 40px;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: all var(--transition);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--cream);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.modal-close:hover { background: var(--navy); color: var(--white); }
+.modal h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 8px; }
+.modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; letter-spacing: 0.3px; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,75,0.1); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group.error input, .form-group.error select { border-color: #ef4444; }
+.form-error { font-size: 11px; color: #ef4444; margin-top: 5px; display: none; }
+.form-group.error .form-error { display: block; }
+.modal .btn-primary { width: 100%; text-align: center; font-size: 15px; padding: 15px; border: none; }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== BACK TO TOP ===================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(200,168,75,0.3);
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(200,168,75,0.5);
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .tour-grid { grid-template-columns: 1fr; gap: 40px; }
+  .featured-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); padding: 20px; gap: 6px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .facilities-grid { grid-template-columns: 1fr; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 12px 16px; }
+  .featured-stats { flex-direction: column; gap: 15px; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">P</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Prince Group</span>
+        <span class="nav-brand-sub">of Institutes</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admissions.html#admission-form" class="nav-cta" onclick="openModal()">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<!-- Counselling Button -->
+<div class="counselling-container">
+  <div class="container">
+    <div class="counselling-button-wrapper">
+      <span class="counselling-text">Counselling Code</span>
+      <span class="counselling-number">1442</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.counselling-container {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 8px 0;
+  position: relative;
+  z-index: 999;
+}
+
+.counselling-button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.counselling-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.counselling-number {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.counselling-number:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .counselling-button-wrapper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .counselling-text {
+    font-size: 11px;
+  }
+  
+  .counselling-number {
+    font-size: 14px;
+    padding: 5px 16px;
+  }
+}
+</style>
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="page-header">
+  <div class="page-header-content">
+    <h1>World-Class Facilities</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Facilities</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FACILITY STATS ===================== -->
+<section class="facility-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number">120+</div>
+        <div class="stat-label">Acres Campus</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">50,000+</div>
+        <div class="stat-label">Students Served</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">₹500Cr+</div>
+        <div class="stat-label">Infrastructure Value</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Facility Access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FACILITIES GRID ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Campus Life</span>
+      <h2 class="section-title">Explore Our Facilities</h2>
+      <p class="section-sub">Our sprawling 120-acre campus is designed to inspire excellence inside and outside the classroom</p>
+    </div>
+    <div class="facilities-grid">
+      <!-- Central Library -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="Central Library.jpg" alt="Central Library">
+          <div class="facility-overlay">
+            <span class="facility-category">Knowledge Hub</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>Dr. APJ Abdul Kalam Central Library</h3>
+          <p>Over 2 lakh physical volumes, 50,000+ e-journals, 24/7 digital access, and quiet study zones spread across four floors with modern reading rooms.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              2L+ Books
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              24/7 Access
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16v16H4z"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
+              Digital Repository
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research Laboratories -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="Research Laboratories.jpg" alt="Research Laboratories">
+          <div class="facility-overlay">
+            <span class="facility-category">Innovation Centre</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>Advanced Research Laboratories</h3>
+          <p>40+ specialised labs equipped with cutting-edge instruments for STEM research, prototyping, and industry-grade experiments with dedicated research scholars.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 3.5L10 10M16.5 5.5L12 12M18.5 7.5L14 14M12 12L3 21"/>
+              </svg>
+              40+ Labs
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4M22 10h-4M12 18v4M2 10h4"/>
+              </svg>
+              Research Grants
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              Industry 4.0
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sports Complex -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="Sports Complex.jpg" alt="Sports Complex">
+          <div class="facility-overlay">
+            <span class="facility-category">Sports Excellence</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>Olympic-Grade Sports Complex</h3>
+          <p>Olympic-size swimming pool, international cricket ground, FIFA-standard football turf, professional basketball and badminton courts with fitness center.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 0 0 0 20 10 10 0 0 0 0-20z"/>
+                <path d="M12 2v20"/>
+              </svg>
+              Olympic Pool
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h20M12 2v20"/>
+              </svg>
+              Cricket Ground
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 4L18 20M18 4L6 20"/>
+              </svg>
+              Pro Gym
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Residential Hostels -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="Residential Hostels.jpg" alt="Residential Hostels">
+          <div class="facility-overlay">
+            <span class="facility-category">Accommodation</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>Luxury Residential Hostels</h3>
+          <p>Separate AC hostels for men and women with 3,200+ rooms, 24/7 security with biometric access, hygienic dining halls, and modern recreational lounges.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              5,000+ Capacity
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              24/7 Security
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              </svg>
+              Healthy Meals
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food Court -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="Food Court.jpg" alt="Food Court">
+          <div class="facility-overlay">
+            <span class="facility-category">Dining</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>Gourmet Food Court</h3>
+          <p>Multi-cuisine food court with vegetarian, non-vegetarian, Jain, and international options — hygienically prepared, affordable, and open throughout the day.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+              </svg>
+              15+ Outlets
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1 10-10z"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+              24/7 Cafe
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4M2 12h4M12 18v4M18 12h4"/>
+              </svg>
+              Healthy Options
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Speed Wi-Fi -->
+      <div class="facility-card reveal">
+        <div class="facility-image">
+          <img src="High-Speed Wi-Fi.jpg" alt="High-Speed Wi-Fi">
+          <div class="facility-overlay">
+            <span class="facility-category">Connectivity</span>
+          </div>
+        </div>
+        <div class="facility-content">
+          <h3>10 Gbps Hyper-Connected Campus</h3>
+          <p>Enterprise-grade network infrastructure with seamless Wi-Fi 6 coverage across 100% campus area. Dedicated VPN access for research and secure connectivity.</p>
+          <div class="facility-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+              10 Gbps Speed
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.9 2.1a10 10 0 0 1 0 14.2M4.1 4.1a10 10 0 0 0 0 14.2"/>
+              </svg>
+              Full Coverage
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Secure Network
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAMPUS TOUR SECTION ===================== -->
+<section class="campus-tour">
+  <div class="container">
+    <div class="tour-grid">
+      <div class="tour-content reveal">
+        <span class="section-label">Virtual Experience</span>
+        <h2>Take a Virtual Tour of Our Campus</h2>
+        <p>Experience our world-class facilities from anywhere in the world. Our immersive 360° virtual tour lets you explore every corner of our beautiful campus.</p>
+        <div class="tour-features">
+          <div class="tour-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>360° Panoramic Views of all facilities</span>
+          </div>
+          <div class="tour-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+              <path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>
+            </svg>
+            <span>Interactive navigation with hotspots</span>
+          </div>
+          <div class="tour-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>High-resolution imagery and videos</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="startVirtualTour()">Start Virtual Tour →</button>
+      </div>
+      <div class="tour-image reveal">
+        <img src="Campus Buildings.jpg" alt="Campus Aerial View">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED FACILITY ===================== -->
+<section class="featured-facility">
+  <div class="container">
+    <div class="featured-grid">
+      <div class="featured-image reveal">
+        <img src="Central Library.jpg" alt="Central Library Interior">
+      </div>
+      <div class="featured-content reveal">
+        <span class="section-label">Featured Facility</span>
+        <h2>Knowledge Hub: Central Library</h2>
+        <p>The Dr. APJ Abdul Kalam Central Library is the heart of our academic community. Spanning four floors and 50,000 sq. ft., it provides an inspiring environment for learning and research.</p>
+        <div class="featured-stats">
+          <div class="featured-stat">
+            <div class="number">2,00,000+</div>
+            <div class="label">Physical Books</div>
+          </div>
+          <div class="featured-stat">
+            <div class="number">50,000+</div>
+            <div class="label">E-Journals</div>
+          </div>
+          <div class="featured-stat">
+            <div class="number">1,000+</div>
+            <div class="label">Study Seats</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA SECTION ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Experience Our Campus Firsthand</h2>
+    <p class="reveal">Book a campus tour and see our world-class facilities for yourself</p>
+    <div class="reveal">
+      <a href="admissions.html#admission-form" class="btn-primary">Schedule a Visit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:0">
+          <div class="nav-logo">P</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Prince Group</span>
+            <span class="nav-brand-sub">of Institutes</span>
+          </div>
+        </div>
+        <p>Empowering generations of leaders, innovators, and changemakers since 1978. A legacy built on rigour, values, and vision.</p>
+        <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Twitter / X">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="LinkedIn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="YouTube">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="index.html#admissions">Admissions</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Facilities</h4>
+        <ul>
+          <li><a href="#library">Central Library</a></li>
+          <li><a href="#labs">Research Labs</a></li>
+          <li><a href="#sports">Sports Complex</a></li>
+          <li><a href="#hostels">Residential Hostels</a></li>
+          <li><a href="#food">Food Court</a></li>
+          <li><a href="#wifi">Campus Wi-Fi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Stay updated on admissions, events, and campus news.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com">
+          <button>Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>Prince Group of Institutes</strong>. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===================== BACK TO TOP BUTTON ===================== -->
+<button class="back-to-top" id="backToTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+<!-- Professional Virtual Tour Modal -->
+<div class="virtual-tour-modal-overlay" id="virtualTourModal">
+  <div class="virtual-tour-modal">
+    <button class="virtual-tour-modal-close" onclick="closeVirtualTourModal()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="virtual-tour-modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 2a14 14 0 0 0 0 20 14 14 0 0 0 0-20"/>
+        <path d="M2 12h20"/>
+      </svg>
+    </div>
+    <h3>Virtual Tour Coming Soon!</h3>
+    <p>We're currently working on an immersive 360° virtual tour experience that will allow you to explore our campus from anywhere in the world.</p>
+    <div class="virtual-tour-features">
+      <div class="virtual-tour-feature">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        </svg>
+        <span>360° Panoramic Views</span>
+      </div>
+      <div class="virtual-tour-feature">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+          <path d="M7 2v20M17 2v20M2 12h20"/>
+        </svg>
+        <span>Interactive Hotspots</span>
+      </div>
+      <div class="virtual-tour-feature">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>HD Video Tours</span>
+      </div>
+    </div>
+    <div class="virtual-tour-eta">
+      <div class="eta-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Expected Launch: Coming Soon</span>
+      </div>
+    </div>
+    <button class="virtual-tour-modal-btn" onclick="closeVirtualTourModal()">Notify Me When Ready</button>
+  </div>
+</div>
+<style>
+  /* ===================== VIRTUAL TOUR MODAL ===================== */
+.virtual-tour-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+.virtual-tour-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.virtual-tour-modal {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.3s ease;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.virtual-tour-modal-overlay.open .virtual-tour-modal {
+  transform: scale(1) translateY(0);
+}
+
+.virtual-tour-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.virtual-tour-modal-close:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: rotate(90deg);
+}
+
+.virtual-tour-modal-close svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.virtual-tour-modal-close:hover svg {
+  color: var(--white);
+}
+
+.virtual-tour-modal-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(200, 168, 75, 0.1), rgba(200, 168, 75, 0.05));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.virtual-tour-modal-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--gold);
+}
+
+.virtual-tour-modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.virtual-tour-modal p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.virtual-tour-features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.virtual-tour-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  padding: 8px 16px;
+  border-radius: 30px;
+}
+
+.virtual-tour-feature svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+}
+
+.virtual-tour-feature span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.virtual-tour-eta {
+  margin-bottom: 28px;
+}
+
+.eta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200, 168, 75, 0.1);
+  padding: 8px 20px;
+  border-radius: 30px;
+}
+
+.eta-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+}
+
+.eta-badge span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.virtual-tour-modal-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.virtual-tour-modal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(200, 168, 75, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .virtual-tour-modal {
+    padding: 30px 24px;
+  }
+  
+  .virtual-tour-modal h3 {
+    font-size: 22px;
+  }
+  
+  .virtual-tour-features {
+    gap: 12px;
+  }
+  
+  .virtual-tour-feature {
+    padding: 6px 12px;
+  }
+}
+</style>
+<script>
+  
+// ===================== NAVIGATION =====================
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===================== MODAL FUNCTIONS =====================
+function openModal() {
+  document.getElementById('applyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('applyModal')) closeModal();
+}
+function submitApply(e) {
+  e.preventDefault();
+  let valid = true;
+  const fields = [
+    ['af-fname', 'af-firstname', v => v.trim().length > 0],
+    ['af-lname', 'af-lastname', v => v.trim().length > 0],
+    ['af-email', 'af-emailinput', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['af-phone', 'af-phoneinput', v => v.trim().length > 0],
+    ['af-date', 'af-dateinput', v => v !== ''],
+  ];
+  fields.forEach(([groupId, inputId, test]) => {
+    const fg = document.getElementById(groupId);
+    const val = document.getElementById(inputId).value;
+    if (!test(val)) { fg.classList.add('error'); valid = false; }
+    else { fg.classList.remove('error'); }
+  });
+  if (valid) {
+    document.getElementById('applyForm').innerHTML = `
+      <div style="text-align:center;padding:30px 0;">
+        <div style="font-size:3rem;margin-bottom:16px;">🎉</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:10px;">Visit Scheduled!</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7;">Thank you for your interest. Our admissions team will contact you within 24 hours to confirm your campus visit.</p>
+      </div>`;
+  }
+}
+
+// ===================== VIRTUAL TOUR =====================
+// ===================== VIRTUAL TOUR MODAL =====================
+function startVirtualTour() {
+  document.getElementById('virtualTourModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVirtualTourModal() {
+  document.getElementById('virtualTourModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal when clicking outside
+document.getElementById('virtualTourModal')?.addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeVirtualTourModal();
+  }
+});
+
+// Notify me button
+function closeVirtualTourModal() {
+  const modal = document.getElementById('virtualTourModal');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  
+  // Show a toast notification (optional)
+  if (typeof showToast === 'function') {
+    showToast('info', 'We\'ll Notify You!', 'You will be notified when the virtual tour is ready.');
+  } 
+}
+
+// ===================== BACK TO TOP =====================
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===================== NAVBAR SCROLL SHADOW =====================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+// Newsletter Subscription with Message Display
+function subscribeNewsletter() {
+  const emailInput = document.querySelector('.footer-newsletter input');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Remove existing message
+  const existingMsg = document.querySelector('.newsletter-message');
+  if (existingMsg) existingMsg.remove();
+  
+  // Create message element
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'newsletter-message';
+  messageDiv.style.fontSize = '11px';
+  messageDiv.style.marginTop = '8px';
+  messageDiv.style.padding = '6px 10px';
+  messageDiv.style.borderRadius = '6px';
+  messageDiv.style.transition = 'all 0.3s ease';
+  
+  if (email === '') {
+    messageDiv.textContent = '❌ Please enter your email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  if (!emailRegex.test(email)) {
+    messageDiv.textContent = '❌ Please enter a valid email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  // Success
+  messageDiv.textContent = '✓ Successfully subscribed! Stay tuned for updates.';
+  messageDiv.style.color = '#10b981';
+  messageDiv.style.background = 'rgba(16,185,129,0.1)';
+  emailInput.parentElement.appendChild(messageDiv);
+  emailInput.value = '';
+  emailInput.style.borderColor = '';
+  
+  // You can add AJAX call here to save email
+  // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: email }) });
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 5000);
+  
+  return true;
+}
+
+// Initialize newsletter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const subscribeBtn = document.querySelector('.footer-newsletter button');
+  const emailInput = document.querySelector('.footer-newsletter input');
+  
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', subscribeNewsletter);
+  }
+  
+  if (emailInput) {
+    emailInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses - Prince Group of Institutes</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --navy: #0a1628;
+  --deep-blue: #0f2347;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --gold-pale: #f5e6b8;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: rgba(200,168,75,0.2);
+  --shadow: 0 20px 60px rgba(10,22,40,0.15);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===================== NAVBAR ===================== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.08); }
+.nav-links a:hover::after { width: calc(100% - 28px); }
+.nav-links .active { color: var(--gold); }
+.nav-links .active::after { width: calc(100% - 28px); background: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ===================== PAGE HEADER ===================== */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 50%);
+}
+.page-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.page-header .breadcrumb a:hover { color: var(--gold); }
+.page-header .breadcrumb span { color: var(--gold); }
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 80px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 700px; }
+.section-header { margin-bottom: 50px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ===================== COURSE CATEGORY TABS ===================== */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+.tab-btn {
+  padding: 10px 24px;
+  background: var(--white);
+  border: 1px solid rgba(10,22,40,0.1);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.tab-btn:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  border-color: transparent;
+}
+
+/* ===================== COURSES GRID ===================== */
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+.course-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all var(--transition);
+  animation: cardIn 0.4s ease both;
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.course-card.hidden { display: none; }
+.course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: transparent; }
+.course-img { height: 160px; overflow: hidden; position: relative; }
+.course-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.course-card:hover .course-img img { transform: scale(1.08); }
+.course-dept {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.dept-engineering { background: rgba(30,64,175,0.9); color: #fff; }
+.dept-arts { background: rgba(126,34,206,0.9); color: #fff; }
+.dept-commerce { background: rgba(5,150,105,0.9); color: #fff; }
+.dept-science { background: rgba(220,38,38,0.9); color: #fff; }
+.course-body { padding: 24px; }
+.course-body h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.course-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+.course-meta { display: flex; gap: 16px; font-size: 12px; }
+.course-meta span { color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.course-meta strong { color: var(--navy); }
+.course-footer { padding: 16px 24px; border-top: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: space-between; }
+.course-fee { font-size: 18px; font-weight: 700; color: var(--gold); font-family: 'Playfair Display', serif; }
+.course-fee span { font-size: 12px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+.btn-sm {
+  padding: 8px 18px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+}
+.btn-sm:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
+/* ===================== COURSE STATS ===================== */
+#courses { background: var(--cream); }
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+  justify-content: center;
+}
+.filter-btn {
+  padding: 9px 22px;
+  border: 1px solid rgba(10,22,40,0.15);
+  background: var(--white);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.3px;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10,22,40,0.2);
+}
+.course-stats {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 60px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.stat-card {
+  padding: 20px;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+}
+
+/* ===================== WHY CHOOSE US ===================== */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+.why-card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.why-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.05));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.why-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+}
+.why-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.why-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===================== CTA SECTION ===================== */
+.cta-section {
+  background: var(--cream);
+  text-align: center;
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,168,75,0.4); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--navy);
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-newsletter input {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.footer-newsletter button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,168,75,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom strong { color: var(--gold); }
+
+/* ===================== MODAL ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  padding: 20px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  padding: 40px;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: all var(--transition);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--cream);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.modal-close:hover { background: var(--navy); color: var(--white); }
+.modal h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 8px; }
+.modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; letter-spacing: 0.3px; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,75,0.1); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group.error input, .form-group.error select { border-color: #ef4444; }
+.form-error { font-size: 11px; color: #ef4444; margin-top: 5px; display: none; }
+.form-group.error .form-error { display: block; }
+.modal .btn-primary { width: 100%; text-align: center; font-size: 15px; padding: 15px; border: none; }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== BACK TO TOP ===================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(200,168,75,0.3);
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(200,168,75,0.5);
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); padding: 20px; gap: 6px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">P</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Prince Group</span>
+        <span class="nav-brand-sub">of Institutes</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admissions.html#admission-form" class="nav-cta" onclick="openModal()">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<!-- Counselling Button -->
+<div class="counselling-container">
+  <div class="container">
+    <div class="counselling-button-wrapper">
+      <span class="counselling-text">Counselling Code</span>
+      <span class="counselling-number">1442</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.counselling-container {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 8px 0;
+  position: relative;
+  z-index: 999;
+}
+
+.counselling-button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.counselling-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.counselling-number {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.counselling-number:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .counselling-button-wrapper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .counselling-text {
+    font-size: 11px;
+  }
+  
+  .counselling-number {
+    font-size: 14px;
+    padding: 5px 16px;
+  }
+}
+</style>
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="page-header">
+  <div class="page-header-content">
+    <h1>Our Academic Programmes</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Courses</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COURSE STATS ===================== -->
+<section class="course-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Undergraduate Programmes</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Postgraduate Programmes</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Expert Faculty</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">94%</div>
+        <div class="stat-label">Placement Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COURSES SECTION ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Academic Excellence</span>
+      <h2 class="section-title">Choose Your Path to Success</h2>
+      <p class="section-sub">Explore our diverse range of industry-aligned programmes designed to shape future leaders</p>
+    </div>
+    
+    <!-- Category Tabs -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All Programmes</button>
+      <button class="filter-btn" data-filter="engineering">Engineering</button>
+      <button class="filter-btn" data-filter="commerce">Commerce</button>
+      <button class="filter-btn" data-filter="science">Science</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+
+      <div class="course-card" data-category="engineering">
+        <div class="course-img">
+          <img src="Cyber Security Course.jpg" alt="Cyber Security">
+          <span class="course-dept dept-engineering">Engineering</span>
+        </div>
+        <div class="course-body">
+          <h3>B.E Computer Science &amp; Engineering (Cyber Security)</h3>
+          <p>Specialised programme focusing on cybersecurity principles, ethical hacking, and digital forensics.</p>
+          <div class="course-meta">
+            <span> <strong>4 Years</strong></span>
+            <span> <strong>120 Seats</strong></span>
+            <span> <strong>AICTE Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹1.35L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="engineering">
+        <div class="course-img">
+          <img src="Computer Engineering Course.jpg" alt="Computer Engineering">
+          <span class="course-dept dept-engineering">Engineering</span>
+        </div>
+        <div class="course-body">
+          <h3>B.E Computer Science &amp; Engineering</h3>
+          <p>Comprehensive programme covering software engineering, data structures, algorithms, and emerging technologies.</p>
+          <div class="course-meta">
+            <span> <strong>4 Years</strong></span>
+            <span> <strong>120 Seats</strong></span>
+            <span> <strong>AICTE Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹1.35L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="engineering">
+        <div class="course-img">
+          <img src="Artificial Intelligence Course.jpg" alt="Artificial Intelligence">
+          <span class="course-dept dept-engineering">Engineering</span>
+        </div>
+        <div class="course-body">
+          <h3>B.Tech. Artificial Intelligence &amp; Data Sciences  </h3>
+          <p> Specialised programme focusing on AI and data science principles, machine learning, and big data analytics.</p>
+          <div class="course-meta">
+            <span> <strong>4 Years</strong></span>
+            <span> <strong>110 Seats</strong></span>
+            <span> <strong>AICTE Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹1.35L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="engineering">
+        <div class="course-img">
+          <img src="Biomedical Engineering Course.jpg" alt="Biomedical Engineering">
+          <span class="course-dept dept-engineering">Engineering</span>
+        </div>
+        <div class="course-body">
+          <h3>B.E Biomedical Engineering</h3>
+          <p>Programme combining engineering principles with medical sciences to design and develop healthcare solutions.</p>
+          <div class="course-meta">
+            <span> <strong>4 Years</strong></span>
+            <span> <strong>60 Seats</strong></span>
+            <span> <strong>AICTE Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹1L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="commerce">
+        <div class="course-img">
+          <img src="MBA Course.jpg" alt="MBA">
+          <span class="course-dept dept-commerce">Commerce</span>
+        </div>
+        <div class="course-body">
+          <h3>MBA — Finance &amp; Strategic Management</h3>
+          <p>Industry-aligned MBA with case-study methodology, live projects and international exchange programmes.</p>
+          <div class="course-meta">
+            <span> <strong>2 Years</strong></span>
+            <span> <strong>120 Seats</strong></span>
+            <span> <strong>AACSB Listed</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹2.4L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="science">
+        <div class="course-img">
+          <img src="Biotechnology Course.jpg" alt="Biotechnology">
+          <span class="course-dept dept-science">Science</span>
+        </div>
+        <div class="course-body">
+          <h3>B.Sc. Biotechnology &amp; Bioinformatics</h3>
+          <p>Blending molecular biology with computational approaches for the biotech and pharma industries.</p>
+          <div class="course-meta">
+            <span> <strong>3 Years</strong></span>
+            <span> <strong>70 Seats</strong></span>
+            <span> <strong>DST Funded</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹1.2L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="commerce">
+        <div class="course-img">
+          <img src="B.Com Course.jpg" alt="B.Com">
+          <span class="course-dept dept-commerce">Commerce</span>
+        </div>
+        <div class="course-body">
+          <h3>B.Com Accounting &amp; Taxation</h3>
+          <p>Rigorous foundation in financial accounting, direct/indirect taxation and corporate law for CA aspirants.</p>
+          <div class="course-meta">
+            <span> <strong>3 Years</strong></span>
+            <span> <strong>100 Seats</strong></span>
+            <span> <strong>UGC Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹72K <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" data-category="engineering">
+        <div class="course-img">
+          <img src="Data Science Course.jpg" alt="Data Science">
+          <span class="course-dept dept-engineering">Engineering</span>
+        </div>
+        <div class="course-body">
+          <h3>M.Tech Artificial Intelligence &amp; Data Science</h3>
+          <p>Advanced postgraduate study in deep learning, NLP, computer vision and big data analytics pipelines.</p>
+          <div class="course-meta">
+            <span> <strong>2 Years</strong></span>
+            <span> <strong>60 Seats</strong></span>
+            <span> <strong>AICTE Approved</strong></span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div class="course-fee">₹2.0L <span>/ year</span></div>
+          <a href="admissions.html#admission-form" class="btn-sm" onclick="openModal()">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Reasons to Study at Prince Group</h2>
+      <p class="section-sub">What makes our institution a preferred destination for aspiring professionals</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z"/>
+          </svg>
+        </div>
+        <h3>A++ Accredited</h3>
+        <p>NAAC A++ Grade with 3.85 CGPA, recognized among top institutions in India.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 6.5L12 13L2 6.5M22 6.5V17.5L12 24L2 17.5V6.5M12 13V24"/>
+            <path d="M12 2L2 6.5L12 11L22 6.5L12 2Z"/>
+          </svg>
+        </div>
+        <h3>Industry Partnerships</h3>
+        <p>Collaborations with top companies for internships, live projects, and placements.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M12 2v4M22 10h-4M12 18v4M2 10h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3>Global Exposure</h3>
+        <p>International exchange programs and collaborations with universities worldwide.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>Expert Faculty</h3>
+        <p>500+ experienced faculty members including PhD holders and industry experts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA SECTION ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Ready to Begin Your Journey?</h2>
+    <p class="reveal">Take the first step towards a promising career. Apply now for the 2026-27 academic year.</p>
+    <div class="reveal">
+      <a href="admissions.html#admission-form" class="btn-primary" onclick="openModal()">Apply Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:0">
+          <div class="nav-logo">P</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Prince Group</span>
+            <span class="nav-brand-sub">of Institutes</span>
+          </div>
+        </div>
+        <p>Empowering generations of leaders, innovators, and changemakers since 1978. A legacy built on rigour, values, and vision.</p>
+        <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Twitter / X">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="LinkedIn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="YouTube">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="index.html#admissions">Admissions</a></li>
+          <li><a href="index.html#facilities">Facilities</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="#courses">B.E CSE (Cyber Security)</a></li>
+          <li><a href="#courses">B.E CSE</a></li>
+          <li><a href="#courses">B.Tech AI & DS</a></li>
+          <li><a href="#courses">MBA Finance</a></li>
+          <li><a href="#courses">B.Sc. Biotechnology</a></li>
+          <li><a href="#courses">B.Com Accounting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Stay updated on admissions, events, and campus news.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com">
+          <button>Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>Prince Group of Institutes</strong>. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BACK TO TOP BUTTON ===================== -->
+<button class="back-to-top" id="backToTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+// ===================== NAVIGATION =====================
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===================== COURSE FILTER =====================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const category = btn.dataset.filter;
+    document.querySelectorAll('.course-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ===================== MODAL FUNCTIONS =====================
+function openModal() {
+  document.getElementById('applyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('applyModal')) closeModal();
+}
+function submitApply(e) {
+  e.preventDefault();
+  let valid = true;
+  const fields = [
+    ['af-fname', 'af-firstname', v => v.trim().length > 0],
+    ['af-lname', 'af-lastname', v => v.trim().length > 0],
+    ['af-email', 'af-emailinput', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['af-phone', 'af-phoneinput', v => v.trim().length > 0],
+    ['af-course', 'af-courseinput', v => v !== ''],
+  ];
+  fields.forEach(([groupId, inputId, test]) => {
+    const fg = document.getElementById(groupId);
+    const val = document.getElementById(inputId).value;
+    if (!test(val)) { fg.classList.add('error'); valid = false; }
+    else { fg.classList.remove('error'); }
+  });
+  if (valid) {
+    document.getElementById('applyForm').innerHTML = `
+      <div style="text-align:center;padding:30px 0;">
+        <div style="font-size:3rem;margin-bottom:16px;">🎉</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:10px;">Application Received!</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7;">Thank you for applying to Prince Group of Institutes. Our admissions team will contact you within 48 hours.</p>
+      </div>`;
+  }
+}
+
+// ===================== BACK TO TOP =====================
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===================== NAVBAR SCROLL SHADOW =====================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+// Newsletter Subscription with Message Display
+function subscribeNewsletter() {
+  const emailInput = document.querySelector('.footer-newsletter input');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Remove existing message
+  const existingMsg = document.querySelector('.newsletter-message');
+  if (existingMsg) existingMsg.remove();
+  
+  // Create message element
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'newsletter-message';
+  messageDiv.style.fontSize = '11px';
+  messageDiv.style.marginTop = '8px';
+  messageDiv.style.padding = '6px 10px';
+  messageDiv.style.borderRadius = '6px';
+  messageDiv.style.transition = 'all 0.3s ease';
+  
+  if (email === '') {
+    messageDiv.textContent = '❌ Please enter your email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  if (!emailRegex.test(email)) {
+    messageDiv.textContent = '❌ Please enter a valid email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  // Success
+  messageDiv.textContent = '✓ Successfully subscribed! Stay tuned for updates.';
+  messageDiv.style.color = '#10b981';
+  messageDiv.style.background = 'rgba(16,185,129,0.1)';
+  emailInput.parentElement.appendChild(messageDiv);
+  emailInput.value = '';
+  emailInput.style.borderColor = '';
+  
+  // You can add AJAX call here to save email
+  // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: email }) });
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 5000);
+  
+  return true;
+}
+
+// Initialize newsletter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const subscribeBtn = document.querySelector('.footer-newsletter button');
+  const emailInput = document.querySelector('.footer-newsletter input');
+  
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', subscribeNewsletter);
+  }
+  
+  if (emailInput) {
+    emailInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

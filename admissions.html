@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions - Prince Group of Institutes</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --navy: #0a1628;
+  --deep-blue: #0f2347;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --gold-pale: #f5e6b8;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: rgba(200,168,75,0.2);
+  --shadow: 0 20px 60px rgba(10,22,40,0.15);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===================== NAVBAR ===================== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.08); }
+.nav-links a:hover::after { width: calc(100% - 28px); }
+.nav-links .active { color: var(--gold); }
+.nav-links .active::after { width: calc(100% - 28px); background: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ===================== PAGE HEADER ===================== */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 50%);
+}
+.page-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.page-header .breadcrumb a:hover { color: var(--gold); }
+.page-header .breadcrumb span { color: var(--gold); }
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 80px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-title.light { color: var(--white); }
+.section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 700px; }
+.section-header { margin-bottom: 50px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ===================== ADMISSION STEPS ===================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.step-card {
+  background: var(--white);
+  padding: 30px 25px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  position: relative;
+}
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.step-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.step-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===================== FEE TABLE ===================== */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  background: var(--white);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead {
+  background: var(--navy);
+  color: var(--white);
+}
+thead th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition);
+}
+thead th:hover {
+  background: var(--deep-blue);
+}
+thead th .sort-icon {
+  margin-left: 6px;
+  opacity: 0.5;
+  font-size: 10px;
+}
+thead th.sort-asc .sort-icon::after { content: ' ▲'; }
+thead th.sort-desc .sort-icon::after { content: ' ▼'; }
+thead th:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: ' ⇅'; }
+tbody tr {
+  transition: all var(--transition);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+tbody tr:nth-child(even) {
+  background: rgba(250,247,240,0.7);
+}
+tbody tr:hover {
+  background: rgba(200,168,75,0.07);
+  transform: translateX(3px);
+}
+tbody td {
+  padding: 14px 20px;
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+.dept-tag {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.dept-engineering {
+  background: rgba(30,64,175,0.15);
+  color: #1e40af;
+}
+.dept-commerce {
+  background: rgba(5,150,105,0.15);
+  color: #059669;
+}
+.dept-science {
+  background: rgba(220,38,38,0.15);
+  color: #dc2626;
+}
+.seats-badge {
+  background: rgba(5,150,105,0.1);
+  color: #059669;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.seats-low {
+  background: rgba(220,38,38,0.1) !important;
+  color: #dc2626 !important;
+}
+
+/* ===================== SCHOLARSHIPS ===================== */
+.scholarships-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.scholarship-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 30px;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  text-align: center;
+}
+.scholarship-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.scholarship-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.05));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.scholarship-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+}
+.scholarship-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.scholarship-amount {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.scholarship-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===================== IMPORTANT DATES ===================== */
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.date-card {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all var(--transition);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.date-card:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow);
+}
+.date-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.05));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.date-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+}
+.date-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.date-info .date {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ===================== FAQ SECTION ===================== */
+.faq-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.faq-question {
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.faq-question:hover {
+  background: rgba(200,168,75,0.05);
+}
+.faq-question h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  transition: transform 0.3s ease;
+}
+.faq-item.active .faq-question svg {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.faq-item.active .faq-answer {
+  padding: 0 24px 18px 24px;
+  max-height: 200px;
+}
+.faq-answer p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===================== ADMISSION FORM ===================== */
+.admission-form-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  position: relative;
+}
+.admission-form-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: var(--shadow);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.full-width {
+  grid-column: span 2;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.form-group label .required {
+  color: #ef4444;
+}
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  transition: all var(--transition);
+  outline: none;
+}
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.1);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 20px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(200,168,75,0.3);
+}
+.success-message {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  background: rgba(5,150,105,0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(5,150,105,0.3);
+}
+.success-message.show {
+  display: block;
+}
+.success-message svg {
+  width: 60px;
+  height: 60px;
+  color: #059669;
+  margin-bottom: 20px;
+}
+.success-message h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.success-message p {
+  color: var(--text-muted);
+}
+
+/* ===================== CTA SECTION ===================== */
+.cta-section {
+  background: var(--cream);
+  text-align: center;
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,168,75,0.4); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--navy);
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-newsletter input {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.footer-newsletter button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,168,75,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom strong { color: var(--gold); }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== BACK TO TOP ===================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(200,168,75,0.3);
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(200,168,75,0.5);
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .scholarships-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); padding: 20px; gap: 6px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .scholarships-grid { grid-template-columns: 1fr; }
+  .dates-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-width { grid-column: span 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .admission-form-container { padding: 30px 20px; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">P</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Prince Group</span>
+        <span class="nav-brand-sub">of Institutes</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="admissions.html" class="active">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#admission-form" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<!-- Counselling Button -->
+<div class="counselling-container">
+  <div class="container">
+    <div class="counselling-button-wrapper">
+      <span class="counselling-text">Counselling Code</span>
+      <span class="counselling-number">1442</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.counselling-container {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 8px 0;
+  position: relative;
+  z-index: 999;
+}
+
+.counselling-button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.counselling-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.counselling-number {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.counselling-number:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .counselling-button-wrapper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .counselling-text {
+    font-size: 11px;
+  }
+  
+  .counselling-number {
+    font-size: 14px;
+    padding: 5px 16px;
+  }
+}
+</style>
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="page-header">
+  <div class="page-header-content">
+    <h1>Admissions 2026-27</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Admissions</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMISSION STEPS ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">How to Apply</span>
+      <h2 class="section-title">Simple 4-Step Admission Process</h2>
+      <p class="section-sub">Your journey to joining Prince Group of Institutes is straightforward and transparent</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">1</div>
+        <h3>Fill Application</h3>
+        <p>Complete the online application form with your personal and academic details.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">2</div>
+        <h3>Submit Documents</h3>
+        <p>Upload required documents including mark sheets, certificates, and photographs.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">3</div>
+        <h3>Merit List</h3>
+        <p>Selection based on academic merit and document verification.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">4</div>
+        <h3>Seat Confirmation</h3>
+        <p>Complete document verification and fee payment to confirm your seat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEE STRUCTURE ===================== -->
+<section style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Fee Structure</span>
+      <h2 class="section-title">Transparent & Affordable</h2>
+      <p class="section-sub">Click any column header to sort. Scholarships available for meritorious students.</p>
+    </div>
+    <div class="reveal">
+      <div class="table-wrapper">
+        <table id="feeTable">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">Course <span class="sort-icon"></span></th>
+              <th onclick="sortTable(1)">Department <span class="sort-icon"></span></th>
+              <th onclick="sortTable(2)">Duration <span class="sort-icon"></span></th>
+              <th onclick="sortTable(3)">Annual Fee <span class="sort-icon"></span></th>
+              <th onclick="sortTable(4)">Seats <span class="sort-icon"></span></th>
+            </tr>
+          </thead>
+          <tbody id="feeTableBody">
+            <tr>
+              <td>B.E CSE (Cyber Security)</td>
+              <td><span class="dept-tag dept-engineering">Engineering</span></td>
+              <td>4 Years</td>
+              <td>₹1,35,000</td>
+              <td><span class="seats-badge">120 Seats</span></td>
+            </tr>
+            <tr>
+              <td>B.E CSE</td>
+              <td><span class="dept-tag dept-engineering">Engineering</span></td>
+              <td>4 Years</td>
+              <td>₹1,35,000</td>
+              <td><span class="seats-badge">120 Seats</span></td>
+            </tr>
+            <tr>
+              <td>B.Tech AI & DS</td>
+              <td><span class="dept-tag dept-engineering">Engineering</span></td>
+              <td>4 Years</td>
+              <td>₹1,35,000</td>
+              <td><span class="seats-badge seats-low">110 Seats</span></td>
+            </tr>
+            <tr>
+              <td>B.E Biomedical Engineering</td>
+              <td><span class="dept-tag dept-engineering">Engineering</span></td>
+              <td>4 Years</td>
+              <td>₹1,00,000</td>
+              <td><span class="seats-badge">60 Seats</span></td>
+            </tr>
+            <tr>
+              <td>M.Tech AI & Data Science</td>
+              <td><span class="dept-tag dept-engineering">Engineering</span></td>
+              <td>2 Years</td>
+              <td>₹2,00,000</td>
+              <td><span class="seats-badge seats-low">60 Seats</span></td>
+            </tr>
+            <tr>
+              <td>MBA Finance</td>
+              <td><span class="dept-tag dept-commerce">Commerce</span></td>
+              <td>2 Years</td>
+              <td>₹2,40,000</td>
+              <td><span class="seats-badge">120 Seats</span></td>
+            </tr>
+            <tr>
+              <td>B.Com Accounting</td>
+              <td><span class="dept-tag dept-commerce">Commerce</span></td>
+              <td>3 Years</td>
+              <td>₹72,000</td>
+              <td><span class="seats-badge">100 Seats</span></td>
+            </tr>
+            <tr>
+              <td>B.Sc. Biotechnology</td>
+              <td><span class="dept-tag dept-science">Science</span></td>
+              <td>3 Years</td>
+              <td>₹1,20,000</td>
+              <td><span class="seats-badge">70 Seats</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHOLARSHIPS ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Financial Aid</span>
+      <h2 class="section-title">Scholarships & Benefits</h2>
+      <p class="section-sub">We believe in rewarding excellence and supporting deserving students</p>
+    </div>
+    <div class="scholarships-grid">
+      <div class="scholarship-card reveal">
+        <div class="scholarship-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z"/>
+          </svg>
+        </div>
+        <h3>Merit Scholarship</h3>
+        <div class="scholarship-amount">Up to 100%</div>
+        <p>For students with exceptional academic performance in qualifying examinations (95%+ in 12th).</p>
+      </div>
+      <div class="scholarship-card reveal">
+        <div class="scholarship-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M12 2v4M22 10h-4M12 18v4M2 10h4"/>
+          </svg>
+        </div>
+        <h3>Sports Quota</h3>
+        <div class="scholarship-amount">Up to 50%</div>
+        <p>For national and state-level sportspersons representing their district/state/country.</p>
+      </div>
+      <div class="scholarship-card reveal">
+        <div class="scholarship-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>Economically Weaker</h3>
+        <div class="scholarship-amount">Up to 75%</div>
+        <p>For students from economically disadvantaged backgrounds with valid income certificate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IMPORTANT DATES ===================== -->
+<section style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Important Dates</span>
+      <h2 class="section-title">Admission Timeline 2026-27</h2>
+      <p class="section-sub">Mark your calendar for these key admission dates</p>
+    </div>
+    <div class="dates-grid">
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Applications Open</h4>
+          <div class="date">January 15, 2026</div>
+        </div>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 8v4l3 3"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Last Date to Apply</h4>
+          <div class="date">March 30, 2026</div>
+        </div>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Merit List Release</h4>
+          <div class="date">April 10, 2026</div>
+        </div>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16v16H4z"/>
+            <path d="M9 9h6v6H9z"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Counselling Rounds</h4>
+          <div class="date">May 5 - 15, 2026</div>
+        </div>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 12V8H6V12M20 12L18 10M20 12L22 10M4 12H2L4 10M4 12L6 10M12 4V2M12 4L10 6M12 4L14 6"/>
+            <circle cx="12" cy="16" r="4"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Document Verification</h4>
+          <div class="date">May 20 - June 15, 2026</div>
+        </div>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="date-info">
+          <h4>Classes Commence</h4>
+          <div class="date">July 21, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMISSION FORM ===================== -->
+<section class="admission-form-section" id="admission-form">
+  <div class="container">
+    <div class="admission-form-container reveal">
+      <div class="section-header center">
+        <span class="section-label">Apply Now</span>
+        <h2 class="section-title">Student Application Form</h2>
+        <p class="section-sub">Fill in your details carefully. All fields marked with * are mandatory.</p>
+      </div>
+      
+      <form id="admissionForm" onsubmit="submitAdmissionForm(event)">
+        <!-- Personal Details -->
+        <h3 style="font-size: 18px; color: var(--navy); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold);">Personal Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="fullname" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth <span class="required">*</span></label>
+            <input type="date" id="dob" required>
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="required">*</span></label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nationality <span class="required">*</span></label>
+            <input type="text" id="nationality" placeholder="Indian" value="Indian" required>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <h3 style="font-size: 18px; color: var(--navy); margin: 30px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold);">Contact Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group full-width">
+            <label>Address <span class="required">*</span></label>
+            <textarea id="address" placeholder="Enter your complete address" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>City <span class="required">*</span></label>
+            <input type="text" id="city" placeholder="City" required>
+          </div>
+          <div class="form-group">
+            <label>State <span class="required">*</span></label>
+            <input type="text" id="state" placeholder="State" required>
+          </div>
+          <div class="form-group">
+            <label>PIN Code <span class="required">*</span></label>
+            <input type="text" id="pincode" placeholder="PIN Code" required>
+          </div>
+        </div>
+
+        <!-- Academic Details -->
+        <h3 style="font-size: 18px; color: var(--navy); margin: 30px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold);">Academic Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Qualification <span class="required">*</span></label>
+            <select id="qualification" required>
+              <option value="">Select Qualification</option>
+              <option>10th Passed</option>
+              <option>12th Passed</option>
+              <option>Diploma</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Board/University <span class="required">*</span></label>
+            <input type="text" id="board" placeholder="Board or University name" required>
+          </div>
+          <div class="form-group">
+            <label>Year of Passing <span class="required">*</span></label>
+            <input type="number" id="passingYear" placeholder="YYYY" min="2020" max="2026" required>
+          </div>
+          <div class="form-group">
+            <label>Cut-Off <span class="required">*</span></label>
+            <input type="text" id="percentage" placeholder="e.g., 190 Cut-Off" required>
+          </div>
+          <div class="form-group">
+            <label>7.5 <span class="required">*</span></label>
+            <select id="qualification" required>
+              <option value="">Select</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Upload 10th Marksheets <span class="required">*</span></label>
+            <input type="file" id="marksheet" accept=".pdf,.jpg,.png,.jpeg" required>
+          </div>
+          <div class="form-group">
+            <label>Upload 11th Marksheets <span class="required">*</span></label>
+            <input type="file" id="marksheet" accept=".pdf,.jpg,.png,.jpeg" required>
+          </div>
+          <div class="form-group">
+            <label>Upload 12th Marksheets <span class="required">*</span></label>
+            <input type="file" id="marksheet" accept=".pdf,.jpg,.png,.jpeg" required>
+          </div>
+        </div>
+
+        <!-- Course Selection -->
+        <h3 style="font-size: 18px; color: var(--navy); margin: 30px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold);">Course Selection</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Programme Applying For <span class="required">*</span></label>
+            <select id="programme" required>
+              <option value="">Select Programme</option>
+              <option>B.E CSE (Cyber Security)</option>
+              <option>B.E CSE</option>
+              <option>B.Tech AI & DS</option>
+              <option>B.E Biomedical Engineering</option>
+              <option>M.Tech AI & Data Science</option>
+              <option>MBA Finance</option>
+              <option>B.Com Accounting</option>
+              <option>B.Sc. Biotechnology</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Additional Information -->
+        <h3 style="font-size: 18px; color: var(--navy); margin: 30px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold);">Additional Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Scholarship Applying For</label>
+            <select id="scholarship">
+              <option value="">None</option>
+              <option>Merit Scholarship</option>
+              <option>Sports Quota</option>
+              <option>Economically Weaker Section</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hostel Required</label>
+            <select id="hostel">
+              <option>No</option>
+              <option>Yes - Boys Hostel</option>
+              <option>Yes - Girls Hostel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Transport Required</label>
+            <select id="transport">
+              <option value="">Select</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Additional Comments (if any)</label>
+            <textarea id="comments" placeholder="Any additional information you would like to share..."></textarea>
+          </div>
+        </div>
+
+        <!-- Declaration -->
+        <div class="form-group full-width" style="margin: 20px 0;">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" id="declaration" required style="width: 18px; height: 18px;">
+            <span style="font-size: 13px;">I hereby declare that all the information provided above is true and correct to the best of my knowledge. <span class="required">*</span></span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Application →</button>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-message" id="successMessage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <h3>Application Submitted Successfully!</h3>
+        <p>Thank you for applying to Prince Group of Institutes. Our admissions team will contact you within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ SECTION ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Find answers to common questions about admissions at Prince Group</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What is the eligibility criteria for B.E/B.Tech programs?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Candidates must have passed 10+2 with Physics, Chemistry, and Mathematics as core subjects with minimum 50% aggregate (45% for reserved categories). Admission is based on merit and document verification.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Is there any entrance exam for admission?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>No, admission is purely based on academic merit in qualifying examinations (10+2 or graduation) followed by document verification and counselling process.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What is the fee structure and are there installment options?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Fees vary by program (see fee table above). We offer flexible payment options including semester-wise installments and education loan assistance from partner banks.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Does the institute provide hostel facilities?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we have separate AC hostels for boys and girls with 24/7 security, high-speed Wi-Fi, hygienic mess facilities, and recreational areas. Hostel accommodation is on first-come basis.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What is the placement record of the institute?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>We have an excellent placement record with 94% placement rate. Top recruiters include TCS, Infosys, Amazon, Microsoft, Deloitte, and many more. Average package ranges from 4-12 LPA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA SECTION ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Ready to Begin Your Journey?</h2>
+    <p class="reveal">Take the first step towards a successful career. Apply now for the 2026-27 academic year.</p>
+    <div class="reveal">
+      <a href="#admission-form" class="btn-primary">Apply Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:0">
+          <div class="nav-logo">P</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Prince Group</span>
+            <span class="nav-brand-sub">of Institutes</span>
+          </div>
+        </div>
+        <p>Empowering generations of leaders, innovators, and changemakers since 1978. A legacy built on rigour, values, and vision.</p>
+        <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Twitter / X">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="LinkedIn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="YouTube">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="courses.html">B.E CSE (Cyber Security)</a></li>
+          <li><a href="courses.html">B.E CSE</a></li>
+          <li><a href="courses.html">B.Tech AI & DS</a></li>
+          <li><a href="courses.html">MBA Finance</a></li>
+          <li><a href="courses.html">B.Sc. Biotechnology</a></li>
+          <li><a href="courses.html">B.Com Accounting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Stay updated on admissions, events, and campus news.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com">
+          <button>Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>Prince Group of Institutes</strong>. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BACK TO TOP BUTTON ===================== -->
+<button class="back-to-top" id="backToTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+// ===================== NAVIGATION =====================
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===================== TABLE SORT =====================
+let sortDir = {};
+function sortTable(colIndex) {
+  const tbody = document.getElementById('feeTableBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const th = document.querySelectorAll('thead th')[colIndex];
+  const allTh = document.querySelectorAll('thead th');
+  allTh.forEach((t,i) => { if (i !== colIndex) { t.classList.remove('sort-asc','sort-desc'); } });
+
+  sortDir[colIndex] = sortDir[colIndex] === 'asc' ? 'desc' : 'asc';
+  th.classList.toggle('sort-asc', sortDir[colIndex] === 'asc');
+  th.classList.toggle('sort-desc', sortDir[colIndex] === 'desc');
+
+  rows.sort((a, b) => {
+    let aVal = a.cells[colIndex].textContent.trim();
+    let bVal = b.cells[colIndex].textContent.trim();
+    const aNum = parseFloat(aVal.replace(/[^0-9.]/g,''));
+    const bNum = parseFloat(bVal.replace(/[^0-9.]/g,''));
+    if (!isNaN(aNum) && !isNaN(bNum)) {
+      return sortDir[colIndex] === 'asc' ? aNum - bNum : bNum - aNum;
+    }
+    return sortDir[colIndex] === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+// ===================== FAQ TOGGLE =====================
+function toggleFaq(element) {
+  const faqItem = element.closest('.faq-item');
+  faqItem.classList.toggle('active');
+}
+
+// ===================== ADMISSION FORM SUBMIT =====================
+function submitAdmissionForm(event) {
+  event.preventDefault();
+  
+  // Get all form values
+  const formData = {
+    fullname: document.getElementById('fullname').value,
+    dob: document.getElementById('dob').value,
+    gender: document.getElementById('gender').value,
+    nationality: document.getElementById('nationality').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    address: document.getElementById('address').value,
+    city: document.getElementById('city').value,
+    state: document.getElementById('state').value,
+    pincode: document.getElementById('pincode').value,
+    qualification: document.getElementById('qualification').value,
+    board: document.getElementById('board').value,
+    passingYear: document.getElementById('passingYear').value,
+    percentage: document.getElementById('percentage').value,
+    programme: document.getElementById('programme').value,
+    mode: document.getElementById('mode').value,
+    scholarship: document.getElementById('scholarship').value,
+    hostel: document.getElementById('hostel').value,
+    comments: document.getElementById('comments').value
+  };
+  
+  // Here you can send the data to your backend server
+  console.log('Application Submitted:', formData);
+  
+  // Show success message and hide form
+  document.getElementById('admissionForm').style.display = 'none';
+  document.getElementById('successMessage').classList.add('show');
+  
+  // Scroll to success message
+  document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ===================== BACK TO TOP =====================
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===================== NAVBAR SCROLL SHADOW =====================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+// Newsletter Subscription with Message Display
+function subscribeNewsletter() {
+  const emailInput = document.querySelector('.footer-newsletter input');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Remove existing message
+  const existingMsg = document.querySelector('.newsletter-message');
+  if (existingMsg) existingMsg.remove();
+  
+  // Create message element
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'newsletter-message';
+  messageDiv.style.fontSize = '11px';
+  messageDiv.style.marginTop = '8px';
+  messageDiv.style.padding = '6px 10px';
+  messageDiv.style.borderRadius = '6px';
+  messageDiv.style.transition = 'all 0.3s ease';
+  
+  if (email === '') {
+    messageDiv.textContent = '❌ Please enter your email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  if (!emailRegex.test(email)) {
+    messageDiv.textContent = '❌ Please enter a valid email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  // Success
+  messageDiv.textContent = '✓ Successfully subscribed! Stay tuned for updates.';
+  messageDiv.style.color = '#10b981';
+  messageDiv.style.background = 'rgba(16,185,129,0.1)';
+  emailInput.parentElement.appendChild(messageDiv);
+  emailInput.value = '';
+  emailInput.style.borderColor = '';
+  
+  // You can add AJAX call here to save email
+  // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: email }) });
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 5000);
+  
+  return true;
+}
+
+// Initialize newsletter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const subscribeBtn = document.querySelector('.footer-newsletter button');
+  const emailInput = document.querySelector('.footer-newsletter input');
+  
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', subscribeNewsletter);
+  }
+  
+  if (emailInput) {
+    emailInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

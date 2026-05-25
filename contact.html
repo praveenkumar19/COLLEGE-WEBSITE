@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Prince Group of Institutes</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --navy: #0a1628;
+  --deep-blue: #0f2347;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --gold-pale: #f5e6b8;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: rgba(200,168,75,0.2);
+  --shadow: 0 20px 60px rgba(10,22,40,0.15);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===================== NAVBAR ===================== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.08); }
+.nav-links a:hover::after { width: calc(100% - 28px); }
+.nav-links .active { color: var(--gold); }
+.nav-links .active::after { width: calc(100% - 28px); background: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ===================== PAGE HEADER ===================== */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 50%);
+}
+.page-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.page-header .breadcrumb a:hover { color: var(--gold); }
+.page-header .breadcrumb span { color: var(--gold); }
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 80px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-title.light { color: var(--white); }
+.section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 700px; }
+.section-header { margin-bottom: 50px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ===================== CONTACT GRID ===================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Contact Info Cards */
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.contact-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  border: 1px solid rgba(200,168,75,0.1);
+}
+.contact-card:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+.contact-icon {
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.05));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--gold);
+}
+.contact-detail h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.contact-detail p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+.contact-detail a {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+.contact-detail a:hover {
+  color: var(--gold);
+}
+
+/* Map Container */
+.map-container {
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.map-container iframe {
+  width: 100%;
+  height: 250px;
+  border: none;
+}
+
+/* Contact Form */
+.contact-form-wrapper {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(200,168,75,0.1);
+}
+.contact-form-wrapper h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.contact-form-wrapper > p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.form-group label .required {
+  color: #ef4444;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  transition: all var(--transition);
+  outline: none;
+  background: var(--white);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.1);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 10px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(200,168,75,0.3);
+}
+
+/* Success Message */
+.success-message {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  background: rgba(5,150,105,0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(5,150,105,0.3);
+  margin-top: 20px;
+}
+.success-message.show {
+  display: block;
+}
+.success-message svg {
+  width: 50px;
+  height: 50px;
+  color: #059669;
+  margin-bottom: 15px;
+}
+.success-message h4 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.success-message p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===================== OFFICE HOURS ===================== */
+.office-hours {
+  background: var(--cream);
+}
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.hours-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  transition: all var(--transition);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.hours-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.hours-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.1), rgba(200,168,75,0.05));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.hours-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+}
+.hours-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.hours-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ===================== SOCIAL CONNECT ===================== */
+.social-connect {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  text-align: center;
+}
+.social-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.social-circle {
+  width: 70px;
+  height: 70px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.social-circle:hover {
+  background: var(--gold);
+  transform: translateY(-5px);
+}
+.social-circle svg {
+  width: 30px;
+  height: 30px;
+  color: var(--white);
+  transition: all var(--transition);
+}
+.social-circle:hover svg {
+  color: var(--navy);
+}
+
+/* ===================== FAQ SECTION ===================== */
+.faq-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.faq-question {
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.faq-question:hover {
+  background: rgba(200,168,75,0.05);
+}
+.faq-question h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  transition: transform 0.3s ease;
+}
+.faq-item.active .faq-question svg {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.faq-item.active .faq-answer {
+  padding: 0 24px 18px 24px;
+  max-height: 200px;
+}
+.faq-answer p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===================== CTA SECTION ===================== */
+.cta-section {
+  background: var(--cream);
+  text-align: center;
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,168,75,0.4); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--navy);
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-newsletter input {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.footer-newsletter button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,168,75,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom strong { color: var(--gold); }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== BACK TO TOP ===================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(200,168,75,0.3);
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(200,168,75,0.5);
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hours-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); padding: 20px; gap: 6px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-wrapper { padding: 30px 20px; }
+  .contact-card { padding: 20px; }
+  .social-circle { width: 55px; height: 55px; }
+  .social-circle svg { width: 24px; height: 24px; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">P</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Prince Group</span>
+        <span class="nav-brand-sub">of Institutes</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="admissions.html#admission-form" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<!-- Counselling Button -->
+<div class="counselling-container">
+  <div class="container">
+    <div class="counselling-button-wrapper">
+      <span class="counselling-text">Counselling Code</span>
+      <span class="counselling-number">1442</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.counselling-container {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 8px 0;
+  position: relative;
+  z-index: 999;
+}
+
+.counselling-button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.counselling-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.counselling-number {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.counselling-number:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .counselling-button-wrapper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .counselling-text {
+    font-size: 11px;
+  }
+  
+  .counselling-number {
+    font-size: 14px;
+    padding: 5px 16px;
+  }
+}
+</style>
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="page-header">
+  <div class="page-header-content">
+    <h1>Contact Us</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Contact</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT SECTION ===================== -->
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Left Side - Contact Info -->
+      <div class="contact-info-cards">
+        <div class="reveal">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h3>Visit Us</h3>
+              <p>Mambakkam - Medavakkam Main Road,<br>Ponmar, Chennai, Tamil Nadu 600127</p>
+              <a href="https://maps.google.com" target="_blank">Get Directions →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
+                <path d="M22 6L12 13 2 6"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h3>Email Us</h3>
+              <p><a href="mailto:prince@princedrkvasudevan.com">prince@princedrkvasudevan.com</a></p>
+              <p><a href="mailto:admissions@prince.edu.in">admissions@prince.edu.in</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h3>Call Us</h3>
+              <p><a href="tel:+919047040413">+91 090470 40413</a> (Admissions)</p>
+              <p><a href="tel:+918045678901">+91 80 4567 8901</a> (Administration)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h3>Office Hours</h3>
+              <p>Monday - Saturday: 9:00 AM – 5:30 PM</p>
+              <p>Admissions Helpdesk: 8:00 AM – 7:00 PM</p>
+              <p>Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15559.159139464757!2d80.17109120833834!3d12.85684987373782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525977a7ab1acf%3A0x899a8381f68aeddf!2sPrince%20Dr.%20K.%20Vasudevan%20College%20of%20Engineering%20and%20Technology!5e0!3m2!1sen!2sin!4v1779639156956!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Right Side - Contact Form -->
+      <div class="reveal">
+        <div class="contact-form-wrapper">
+          <h3>Send us a Message</h3>
+          <p>Fill out the form below and our team will respond within 24 hours.</p>
+          
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" id="fullname" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label>Subject <span class="required">*</span></label>
+                <select id="subject" required>
+                  <option value="">Select Subject</option>
+                  <option>Admissions Enquiry</option>
+                  <option>Fee & Scholarship Information</option>
+                  <option>Campus Visit Request</option>
+                  <option>Hostel Accommodation</option>
+                  <option>Placement Assistance</option>
+                  <option>General Query</option>
+                  <option>Complaint / Suggestion</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Message <span class="required">*</span></label>
+              <textarea id="message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message →</button>
+          </form>
+          
+          <div class="success-message" id="successMessage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <h4>Message Sent Successfully!</h4>
+            <p>Thank you for contacting us. Our team will get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OFFICE HOURS ===================== -->
+<section class="office-hours">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Support</span>
+      <h2 class="section-title">We're Here to Help</h2>
+      <p class="section-sub">Our dedicated team is available to assist you with any queries</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-card reveal">
+        <div class="hours-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3>Admission Support</h3>
+        <p>Monday - Saturday: 8:00 AM - 7:00 PM<br>Sunday: 10:00 AM - 2:00 PM</p>
+      </div>
+      <div class="hours-card reveal">
+        <div class="hours-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>Student Support</h3>
+        <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOCIAL CONNECT ===================== -->
+<section class="social-connect">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Connect With Us</span>
+      <h2 class="section-title light">Follow Us on Social Media</h2>
+      <p class="section-sub light">Stay updated with the latest news, events, and announcements</p>
+    </div>
+    <div class="social-grid">
+      <a href="#" class="social-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+        </svg>
+      </a>
+      <a href="#" class="social-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+      <a href="#" class="social-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <a href="#" class="social-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="#" class="social-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ SECTION ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Find quick answers to common questions about our institute</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How can I apply for admission?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>You can apply online through our admissions portal. Fill out the application form, upload required documents, and submit. Our admissions team will contact you for further process.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What are the campus visiting hours?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Campus visits are available Monday to Friday between 10:00 AM and 4:00 PM. Please schedule your visit in advance by calling our admissions office.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Is there hostel facility for outstation students?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we have separate AC hostels for boys and girls with 24/7 security, Wi-Fi, and mess facilities. Hostel accommodation is provided on a first-come, first-served basis.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Does the institute provide placement assistance?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we have a dedicated placement cell that conducts training sessions, aptitude tests, and campus recruitment drives. Top companies visit our campus every year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA SECTION ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Start Your Journey Today</h2>
+    <p class="reveal">Take the first step towards a bright future. Apply now for the 2026-27 academic year.</p>
+    <div class="reveal">
+      <a href="admissions.html#admission-form" class="btn-primary">Apply Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:0">
+          <div class="nav-logo">P</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Prince Group</span>
+            <span class="nav-brand-sub">of Institutes</span>
+          </div>
+        </div>
+        <p>Empowering generations of leaders, innovators, and changemakers since 1978. A legacy built on rigour, values, and vision.</p>
+        <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Twitter / X">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="LinkedIn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="YouTube">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="courses.html">B.E CSE (Cyber Security)</a></li>
+          <li><a href="courses.html">B.E CSE</a></li>
+          <li><a href="courses.html">B.Tech AI & DS</a></li>
+          <li><a href="courses.html">MBA Finance</a></li>
+          <li><a href="courses.html">B.Sc. Biotechnology</a></li>
+          <li><a href="courses.html">B.Com Accounting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Stay updated on admissions, events, and campus news.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" id="newsletterEmail">
+          <button onclick="subscribeNewsletter()">Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>Prince Group of Institutes</strong>. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BACK TO TOP BUTTON ===================== -->
+<button class="back-to-top" id="backToTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+// ===================== NAVIGATION =====================
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===================== FAQ TOGGLE =====================
+function toggleFaq(element) {
+  const faqItem = element.closest('.faq-item');
+  faqItem.classList.toggle('active');
+}
+
+// ===================== CONTACT FORM SUBMIT =====================
+function submitContactForm(event) {
+  event.preventDefault();
+  
+  // Get form values
+  const formData = {
+    fullname: document.getElementById('fullname').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    subject: document.getElementById('subject').value,
+    message: document.getElementById('message').value
+  };
+  
+  console.log('Contact Form Submitted:', formData);
+  
+  // Hide form, show success message
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('successMessage').classList.add('show');
+  
+  // Scroll to success message
+  document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ===================== NEWSLETTER SUBSCRIBE =====================
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value;
+  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Thank you for subscribing to our newsletter!');
+    document.getElementById('newsletterEmail').value = '';
+  } else if (email) {
+    alert('Please enter a valid email address.');
+  } else {
+    alert('Please enter your email address to subscribe.');
+  }
+}
+
+// ===================== BACK TO TOP =====================
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===================== NAVBAR SCROLL SHADOW =====================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+
+// Newsletter Subscription with Message Display
+function subscribeNewsletter() {
+  const emailInput = document.querySelector('.footer-newsletter input');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Remove existing message
+  const existingMsg = document.querySelector('.newsletter-message');
+  if (existingMsg) existingMsg.remove();
+  
+  // Create message element
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'newsletter-message';
+  messageDiv.style.fontSize = '11px';
+  messageDiv.style.marginTop = '8px';
+  messageDiv.style.padding = '6px 10px';
+  messageDiv.style.borderRadius = '6px';
+  messageDiv.style.transition = 'all 0.3s ease';
+  
+  if (email === '') {
+    messageDiv.textContent = '❌ Please enter your email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  if (!emailRegex.test(email)) {
+    messageDiv.textContent = '❌ Please enter a valid email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  // Success
+  messageDiv.textContent = '✓ Successfully subscribed! Stay tuned for updates.';
+  messageDiv.style.color = '#10b981';
+  messageDiv.style.background = 'rgba(16,185,129,0.1)';
+  emailInput.parentElement.appendChild(messageDiv);
+  emailInput.value = '';
+  emailInput.style.borderColor = '';
+  
+  // You can add AJAX call here to save email
+  // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: email }) });
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 5000);
+  
+  return true;
+}
+
+// Initialize newsletter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const subscribeBtn = document.querySelector('.footer-newsletter button');
+  const emailInput = document.querySelector('.footer-newsletter input');
+  
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', subscribeNewsletter);
+  }
+  
+  if (emailInput) {
+    emailInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

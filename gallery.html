@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Prince Group of Institutes</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --navy: #0a1628;
+  --deep-blue: #0f2347;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --gold-pale: #f5e6b8;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: rgba(200,168,75,0.2);
+  --shadow: 0 20px 60px rgba(10,22,40,0.15);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===================== NAVBAR ===================== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+}
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.08); }
+.nav-links a:hover::after { width: calc(100% - 28px); }
+.nav-links .active { color: var(--gold); }
+.nav-links .active::after { width: calc(100% - 28px); background: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ===================== PAGE HEADER ===================== */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 50%);
+}
+.page-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.page-header .breadcrumb a:hover { color: var(--gold); }
+.page-header .breadcrumb span { color: var(--gold); }
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 80px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-title.light { color: var(--white); }
+.section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 700px; }
+.section-header { margin-bottom: 50px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ===================== GALLERY FILTERS ===================== */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  padding: 10px 24px;
+  background: var(--white);
+  border: 1px solid rgba(10,22,40,0.1);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-btn:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  border-color: transparent;
+}
+
+/* ===================== GALLERY GRID ===================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+}
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+  transition: all var(--transition);
+}
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.8), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+.gallery-category {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+.gallery-title {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+}
+.gallery-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--white);
+}
+.gallery-item:hover .gallery-icon {
+  opacity: 1;
+}
+
+/* ===================== FEATURED GALLERY SECTION ===================== */
+.featured-gallery {
+  background: var(--cream);
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+.featured-large {
+  grid-row: span 2;
+}
+.featured-large .gallery-item {
+  aspect-ratio: 4/5;
+}
+.featured-small {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+.featured-small .gallery-item {
+  aspect-ratio: 1/1;
+}
+
+/* ===================== STATS SECTION ===================== */
+.gallery-stats {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+  padding: 60px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.stat-card {
+  padding: 20px;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===================== VIDEO GALLERY ===================== */
+.video-section {
+  background: var(--white);
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.video-card {
+  background: var(--cream);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.video-thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.video-card:hover .video-thumbnail img {
+  transform: scale(1.05);
+}
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(200,168,75,0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.play-button svg {
+  width: 24px;
+  height: 24px;
+  color: var(--navy);
+  margin-left: 4px;
+}
+.video-card:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--gold);
+}
+.video-info {
+  padding: 16px;
+}
+.video-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.video-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===================== LIGHTBOX ===================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.lightbox.open {
+  display: flex;
+  opacity: 1;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.lightbox-close:hover {
+  background: var(--gold);
+  transform: rotate(90deg);
+}
+.lightbox-close svg {
+  width: 20px;
+  height: 20px;
+  color: var(--white);
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.lightbox-nav:hover {
+  background: var(--gold);
+}
+.lightbox-nav svg {
+  width: 24px;
+  height: 24px;
+  color: var(--white);
+}
+.lightbox-prev {
+  left: -60px;
+}
+.lightbox-next {
+  right: -60px;
+}
+.lightbox-caption {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+}
+.lightbox-counter {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+}
+
+/* ===================== CTA SECTION ===================== */
+.cta-section {
+  background: linear-gradient(135deg, var(--navy), var(--deep-blue));
+  text-align: center;
+  padding: 60px 0;
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,168,75,0.4); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--navy);
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-newsletter input {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.footer-newsletter button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,168,75,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+.footer-bottom strong { color: var(--gold); }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== BACK TO TOP ===================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(200,168,75,0.3);
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(200,168,75,0.5);
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .video-grid { grid-template-columns: repeat(2, 1fr); }
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-small { grid-template-columns: repeat(2, 1fr); }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+  .lightbox-close { top: 10px; right: 10px; }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); padding: 20px; gap: 6px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .featured-small { grid-template-columns: 1fr; }
+  .lightbox-nav { width: 35px; height: 35px; }
+  .lightbox-nav svg { width: 18px; height: 18px; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">P</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Prince Group</span>
+        <span class="nav-brand-sub">of Institutes</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admissions.html#admission-form" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<!-- Counselling Button -->
+<div class="counselling-container">
+  <div class="container">
+    <div class="counselling-button-wrapper">
+      <span class="counselling-text">Counselling Code</span>
+      <span class="counselling-number">1442</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.counselling-container {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 8px 0;
+  position: relative;
+  z-index: 999;
+}
+
+.counselling-button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.counselling-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.counselling-number {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.counselling-number:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .counselling-button-wrapper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .counselling-text {
+    font-size: 11px;
+  }
+  
+  .counselling-number {
+    font-size: 14px;
+    padding: 5px 16px;
+  }
+}
+</style>
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="page-header">
+  <div class="page-header-content">
+    <h1>Campus Gallery</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Gallery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY STATS ===================== -->
+<section class="gallery-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number">120+</div>
+        <div class="stat-label">Acres Campus</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Modern Buildings</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Smart Classrooms</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Sports Facilities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED GALLERY ===================== -->
+<section class="featured-gallery">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Featured</span>
+      <h2 class="section-title">Campus Highlights</h2>
+      <p class="section-sub">Take a visual tour of our beautiful campus and state-of-the-art facilities</p>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-large reveal">
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="Campus Buildings.jpg" alt="Main Building">
+          <div class="gallery-overlay">
+            <span class="gallery-category">Infrastructure</span>
+            <h3 class="gallery-title">Main Academic Block</h3>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="featured-small">
+        <div class="gallery-item reveal" onclick="openLightbox(1)">
+          <img src="Central Library.jpg" alt="Library">
+          <div class="gallery-overlay">
+            <span class="gallery-category">Knowledge Hub</span>
+            <h3 class="gallery-title">Central Library</h3>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(2)">
+          <img src="Research Laboratorie.jpg" alt="Laboratory">
+          <div class="gallery-overlay">
+            <span class="gallery-category">Innovation</span>
+            <h3 class="gallery-title">Research Labs</h3>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(3)">
+          <img src="Sports Complexs.jpg" alt="Sports">
+          <div class="gallery-overlay">
+            <span class="gallery-category">Sports</span>
+            <h3 class="gallery-title">Sports Complex</h3>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gallery-item reveal" onclick="openLightbox(4)">
+          <img src="Auditorium.jpg" alt="Auditorium">
+          <div class="gallery-overlay">
+            <span class="gallery-category">Events</span>
+            <h3 class="gallery-title">State-of-the-Art Auditorium</h3>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MAIN GALLERY ===================== -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Memories</span>
+      <h2 class="section-title">Life at Prince Group</h2>
+      <p class="section-sub">Explore moments that define the vibrant campus life at our institute</p>
+    </div>
+    
+    <!-- Gallery Filters -->
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="campus">Campus</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="students">Students</button>
+      <button class="filter-btn" data-filter="sports">Sports</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Campus Category -->
+      <div class="gallery-item reveal" data-category="campus" onclick="openLightbox(5)">
+        <img src="Campus.jpg" alt="Campus View">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Campus</span>
+          <h3 class="gallery-title">Aerial Campus View</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="campus" onclick="openLightbox(6)">
+        <img src="Library.jpg" alt="Library Interior">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Campus</span>
+          <h3 class="gallery-title">Library Reading Room</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="campus" onclick="openLightbox(7)">
+        <img src="Canteen.jpg" alt="Cafeteria">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Campus</span>
+          <h3 class="gallery-title">Student Cafeteria</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Events Category -->
+      <div class="gallery-item reveal" data-category="events" onclick="openLightbox(8)">
+        <img src="Annual Day.jpg" alt="Annual Day">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Events</span>
+          <h3 class="gallery-title">Annual Day Celebration</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="events" onclick="openLightbox(9)">
+        <img src="Tech Fest.jpg" alt="Tech Fest">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Events</span>
+          <h3 class="gallery-title">Technical Fest</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Students Category -->
+      <div class="gallery-item reveal" data-category="students" onclick="openLightbox(10)">
+        <img src="Students.jpg" alt="Students">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Students</span>
+          <h3 class="gallery-title">Classroom Session</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="students" onclick="openLightbox(11)">
+        <img src="Graduation.jpg" alt="Graduation">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Students</span>
+          <h3 class="gallery-title">Graduation Ceremony</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Sports Category -->
+      <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(12)">
+        <img src="Cricket Tournament.jpg" alt="Cricket">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Sports</span>
+          <h3 class="gallery-title">Cricket Tournament</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(13)">
+        <img src="Yoga.jpg" alt="Yoga">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Sports</span>
+          <h3 class="gallery-title">Yoga Session</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(14)">
+        <img src="Swimming.jpg" alt="Swimming">
+        <div class="gallery-overlay">
+          <span class="gallery-category">Sports</span>
+          <h3 class="gallery-title">Swimming Pool</h3>
+        </div>
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEO GALLERY ===================== -->
+<section class="video-section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Media</span>
+      <h2 class="section-title">Campus Videos</h2>
+      <p class="section-sub">Watch highlights of campus life, events, and student achievements</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+        <div class="video-thumbnail">
+          <img src="https://picsum.photos/400/225?random=80" alt="Campus Tour">
+          <div class="play-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h4>Campus Virtual Tour</h4>
+          <p>Take a complete tour of our 120-acre campus</p>
+        </div>
+      </div>
+      <div class="video-card reveal" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+        <div class="video-thumbnail">
+          <img src="https://picsum.photos/400/225?random=81" alt="Annual Day">
+          <div class="play-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h4>Annual Day 2025 Highlights</h4>
+          <p>Memorable moments from the grand celebration</p>
+        </div>
+      </div>
+      <div class="video-card reveal" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+        <div class="video-thumbnail">
+          <img src="https://picsum.photos/400/225?random=82" alt="Sports Day">
+          <div class="play-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h4>Sports Day 2025</h4>
+          <p>Showcasing athletic excellence and team spirit</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA SECTION ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Visit Our Campus</h2>
+    <p class="reveal">Experience the vibrant campus life firsthand. Schedule a campus tour today.</p>
+    <div class="reveal">
+      <a href="contact.html" class="btn-primary">Schedule a Visit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:0">
+          <div class="nav-logo">P</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Prince Group</span>
+            <span class="nav-brand-sub">of Institutes</span>
+          </div>
+        </div>
+        <p>Empowering generations of leaders, innovators, and changemakers since 1978. A legacy built on rigour, values, and vision.</p>
+        <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Twitter / X">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="LinkedIn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  </a>
+  <a href="#" class="social-btn" aria-label="YouTube">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="courses.html">B.E CSE (Cyber Security)</a></li>
+          <li><a href="courses.html">B.E CSE</a></li>
+          <li><a href="courses.html">B.Tech AI & DS</a></li>
+          <li><a href="courses.html">MBA Finance</a></li>
+          <li><a href="courses.html">B.Sc. Biotechnology</a></li>
+          <li><a href="courses.html">B.Com Accounting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Stay updated on admissions, events, and campus news.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com">
+          <button>Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>Prince Group of Institutes</strong>. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <img id="lightboxImage" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="nextImage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+</div>
+
+<!-- ===================== VIDEO MODAL ===================== -->
+<div class="lightbox" id="videoModal" onclick="closeVideoModalOutside(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeVideoModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <iframe id="videoFrame" width="800" height="450" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius: 12px;"></iframe>
+  </div>
+</div>
+
+<!-- ===================== BACK TO TOP BUTTON ===================== -->
+<button class="back-to-top" id="backToTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+// Gallery Images Array
+const galleryImages = [
+  { src: "Campus Buildings.jpg", caption: "Main Academic Block - The heart of our campus" },
+  { src: "Central Library.jpg", caption: "Central Library - Knowledge hub with 2L+ books" },
+  { src: "Research Laboratories.jpg", caption: "Research Laboratories - Cutting-edge facilities" },
+  { src: "Sports Complex.jpg", caption: "Sports Complex - Olympic-grade facilities" },
+  { src: "Auditorium.jpg", caption: "State-of-the-Art Auditorium" },
+  { src: "Campus Building.jpg", caption: "Aerial Campus View" },
+  { src: "Library.jpg", caption: "Library Reading Room" },
+  { src: "Canteen.jpg", caption: "Student Cafeteria" },
+  { src: "Annual Day.jpg", caption: "Annual Day Celebration" },
+  { src: "Technical Fest.jpg", caption: "Technical Fest" },
+  { src: "Classroom Session.jpg", caption: "Classroom Session" },
+  { src: "Graduation Ceremony.jpg", caption: "Graduation Ceremony" },
+  { src: "Cricket Tournament.jpg", caption: "Cricket Tournament" },
+  { src: "Yoga Session.jpg", caption: "Yoga Session" },
+  { src: "Swimming Pool.jpg", caption: "Swimming Pool" }
+];
+
+let currentImageIndex = 0;
+
+// ===================== NAVIGATION =====================
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===================== GALLERY FILTER =====================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if (filter === 'all' || item.dataset.category === filter) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ===================== LIGHTBOX FUNCTIONS =====================
+function openLightbox(index) {
+  currentImageIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  const counter = document.getElementById('lightboxCounter');
+  
+  img.src = galleryImages[currentImageIndex].src;
+  caption.textContent = galleryImages[currentImageIndex].caption;
+  counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+  
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) {
+  if (e.target === document.getElementById('lightbox')) {
+    closeLightbox();
+  }
+}
+
+function prevImage() {
+  currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+  const img = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  const counter = document.getElementById('lightboxCounter');
+  
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = galleryImages[currentImageIndex].src;
+    caption.textContent = galleryImages[currentImageIndex].caption;
+    counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    img.style.opacity = '1';
+  }, 200);
+}
+
+function nextImage() {
+  currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+  const img = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  const counter = document.getElementById('lightboxCounter');
+  
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = galleryImages[currentImageIndex].src;
+    caption.textContent = galleryImages[currentImageIndex].caption;
+    counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    img.style.opacity = '1';
+  }, 200);
+}
+
+// ===================== VIDEO MODAL FUNCTIONS =====================
+function openVideoModal(videoUrl) {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('videoFrame');
+  frame.src = videoUrl;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('videoFrame');
+  frame.src = '';
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeVideoModalOutside(e) {
+  if (e.target === document.getElementById('videoModal')) {
+    closeVideoModal();
+  }
+}
+
+// ===================== KEYBOARD NAVIGATION =====================
+document.addEventListener('keydown', (e) => {
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox.classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+  }
+  
+  const videoModal = document.getElementById('videoModal');
+  if (videoModal.classList.contains('open') && e.key === 'Escape') {
+    closeVideoModal();
+  }
+});
+
+// ===================== BACK TO TOP =====================
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===================== NAVBAR SCROLL SHADOW =====================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+// Newsletter Subscription with Message Display
+function subscribeNewsletter() {
+  const emailInput = document.querySelector('.footer-newsletter input');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Remove existing message
+  const existingMsg = document.querySelector('.newsletter-message');
+  if (existingMsg) existingMsg.remove();
+  
+  // Create message element
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'newsletter-message';
+  messageDiv.style.fontSize = '11px';
+  messageDiv.style.marginTop = '8px';
+  messageDiv.style.padding = '6px 10px';
+  messageDiv.style.borderRadius = '6px';
+  messageDiv.style.transition = 'all 0.3s ease';
+  
+  if (email === '') {
+    messageDiv.textContent = '❌ Please enter your email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  if (!emailRegex.test(email)) {
+    messageDiv.textContent = '❌ Please enter a valid email address';
+    messageDiv.style.color = '#ef4444';
+    messageDiv.style.background = 'rgba(239,68,68,0.1)';
+    emailInput.style.borderColor = '#ef4444';
+    emailInput.parentElement.appendChild(messageDiv);
+    emailInput.focus();
+    setTimeout(() => {
+      messageDiv.remove();
+      emailInput.style.borderColor = '';
+    }, 3000);
+    return false;
+  }
+  
+  // Success
+  messageDiv.textContent = '✓ Successfully subscribed! Stay tuned for updates.';
+  messageDiv.style.color = '#10b981';
+  messageDiv.style.background = 'rgba(16,185,129,0.1)';
+  emailInput.parentElement.appendChild(messageDiv);
+  emailInput.value = '';
+  emailInput.style.borderColor = '';
+  
+  // You can add AJAX call here to save email
+  // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: email }) });
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 5000);
+  
+  return true;
+}
+
+// Initialize newsletter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const subscribeBtn = document.querySelector('.footer-newsletter button');
+  const emailInput = document.querySelector('.footer-newsletter input');
+  
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', subscribeNewsletter);
+  }
+  
+  if (emailInput) {
+    emailInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
