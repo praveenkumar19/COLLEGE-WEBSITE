@@ -20,7 +20,7 @@
 
 ## 🌐 Live Demo
 
-🔗 https://your-username.github.io/prince-group-of-institutes
+🔗 View ( https://praveenkumar19.github.io/COLLEGE-WEBSITE/ )
 
 ---
 
